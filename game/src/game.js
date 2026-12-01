@@ -113,6 +113,8 @@ export class Game {
   endGame() {
     this.state = STATE.OVER;
     this.lives = 0; // the game-over screen must show an empty heart row
+    this.banner = null; // a wave banner must never cover the final score
+    this.particles.floaters.length = 0; // no stray score text on the death screen
     if (this.score > this.best) {
       this.best = this.score;
       this.saveBest();

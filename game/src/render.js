@@ -73,7 +73,7 @@ export class Renderer {
     if (game.state === STATE.TITLE) this.drawTitle(game);
     if (game.state === STATE.PAUSED) this.drawPaused();
     if (game.state === STATE.OVER) this.drawGameOver(game);
-    if (game.banner) this.drawBanner(game.banner);
+    if (game.banner && game.state !== STATE.OVER) this.drawBanner(game.banner);
     if (game.flash > 0) {
       ctx.fillStyle = `rgba(255, 30, 20, ${game.flash * 0.28})`;
       ctx.fillRect(-20, -20, VIEW.width + 40, VIEW.height + 40);
